@@ -26,7 +26,7 @@ srpm:
 	echo "=== Generating spec file from template ==="; \
 	test -f freecad.spec || { echo "ERROR: freecad.spec not found in repo root"; exit 1; }; \
 	sed -e "s/@VERSION@/$${VERSION}/g" \
-	    -e "s/@RELEASE@/1/g" \
+	    -e "s/@RELEASE@/2/g" \
 	    freecad.spec > "$$HOME/rpmbuild/SPECS/freecad.spec"; \
 	\
 	echo "=== Building SRPM ==="; \

@@ -5,6 +5,8 @@
 
 RPM packaging for [FreeCAD](https://github.com/FreeCAD/FreeCAD) — open-source parametric 3D CAD modeler, built with **maximum use of system libraries** from Fedora `-devel` packages.
 
+See [CHANGELOG.md](CHANGELOG.md) for release history.
+
 ## Donate
 
 [![ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5f5f?logo=ko-fi&logoColor=white)](https://ko-fi.com/redeyesnightrat)
@@ -81,7 +83,7 @@ VERSION=26.3
 rpmdev-setuptree
 wget -q "https://github.com/FreeCAD/FreeCAD/releases/download/${VERSION}/freecad_source_${VERSION}.tar.gz" \
   -O ~/rpmbuild/SOURCES/freecad_source_${VERSION}.tar.gz
-sed -e "s/@VERSION@/${VERSION}/g" -e "s/@RELEASE@/1/g" \
+sed -e "s/@VERSION@/${VERSION}/g" -e "s/@RELEASE@/2/g" \
   freecad.spec > ~/rpmbuild/SPECS/freecad.spec
 rpmbuild -ba ~/rpmbuild/SPECS/freecad.spec
 ```
@@ -108,7 +110,7 @@ newgrp mock
 
 # Build SRPM first (spec is a template — substitute the version)
 VERSION=26.3
-sed -e "s/@VERSION@/${VERSION}/g" -e "s/@RELEASE@/1/g" freecad.spec > /tmp/freecad.spec
+sed -e "s/@VERSION@/${VERSION}/g" -e "s/@RELEASE@/2/g" freecad.spec > /tmp/freecad.spec
 rpmbuild -bs --define "_sourcedir $PWD" --define "_srcrpmdir $PWD" /tmp/freecad.spec
 
 # Build for Fedora 44/45

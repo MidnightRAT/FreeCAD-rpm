@@ -282,8 +282,13 @@ gtk-update-icon-cache -f -t %{_datadir}/icons/hicolor &>/dev/null ||:
 # ────────────────────────────────────────────────────────────────────────────
 %changelog
 * Fri Dec 04 2026 FreeCAD RPM Packager <freecad@copr.fedorainfracloud.org> - @VERSION@-@RELEASE@
+- Increment Release to @RELEASE@
+- Bundled OndselSolver (system ondselsolver-devel API-incompatible with 26.3); Provides bundled(OndselSolver)
+- Add CHANGELOG.md; document 26.3/C++23/system-library changes
+* Fri Dec 04 2026 FreeCAD RPM Packager <freecad@copr.fedorainfracloud.org> - @VERSION@-1
 - Update to FreeCAD 26.3
 - Drop obsolete patches (nlohmann json include, external E57Format)
+- Maximum system libraries; external Coin/Pivy; system zipios++; bundled OndselSolver
 - Require C++23; remove fmt and unused external KDL handling
 - Use system Coin/Pivy and zipios++; keep bundled SMESH, Clipper2, WildMagic4,
   FastSignals, lazy_loader, lru-cache and Robot's embedded orocos-kdl

@@ -62,7 +62,7 @@ jobs:
           rpmdev-setuptree
           # Create spec file from template with correct version
           sed -e "s/@VERSION@/${VERSION}/g" \
-              -e "s/@RELEASE@/1/g" \
+              -e "s/@RELEASE@/2/g" \
               freecad.spec > ~/rpmbuild/SPECS/freecad.spec
 
       - name: Install build dependencies
