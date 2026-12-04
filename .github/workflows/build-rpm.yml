@@ -64,12 +64,6 @@ jobs:
           sed -e "s/@VERSION@/${VERSION}/g" \
               -e "s/@RELEASE@/1/g" \
               freecad.spec > ~/rpmbuild/SPECS/freecad.spec
-          cp README.md ~/rpmbuild/SOURCES/
-          for p in patches/*.patch; do
-            if [ -f "$p" ]; then
-              cp "$p" ~/rpmbuild/SOURCES/
-            fi
-          done
 
       - name: Install build dependencies
         run: |
@@ -95,7 +89,7 @@ jobs:
         with:
           name: freecad-rpm-f${{ matrix.fedora }}
           path: |
-            ~/rpmbuild/RPMS/x86_64/*.rpm
+            ~/rpmbuild/RPMS/*/*.rpm
             ~/rpmbuild/SRPMS/*.rpm
           retention-days: 30
 
@@ -105,6 +99,6 @@ jobs:
           tag_name: v${{ steps.version.outputs.version }}
           name: FreeCAD ${{ steps.version.outputs.version }}
           files: |
-            ~/rpmbuild/RPMS/x86_64/*.rpm
+            ~/rpmbuild/RPMS/*/*.rpm
             ~/rpmbuild/SRPMS/*.rpm
           generate_release_notes: true

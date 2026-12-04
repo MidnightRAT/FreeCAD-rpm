@@ -22,15 +22,6 @@ srpm:
 	rpmdev-setuptree; \
 	mkdir -p "$$HOME/rpmbuild/SOURCES" "$$HOME/rpmbuild/SPECS"; \
 	cp "freecad_source_$${VERSION}.tar.gz" "$$HOME/rpmbuild/SOURCES/"; \
-	cp README.md "$$HOME/rpmbuild/SOURCES/"; \
-	\
-	echo "=== Copying patches ==="; \
-	for p in patches/*.patch; do \
-	  if [ -f "$$p" ]; then \
-	    cp "$$p" "$$HOME/rpmbuild/SOURCES/"; \
-	    echo "  Copied: $$p"; \
-	  fi; \
-	done; \
 	\
 	echo "=== Generating spec file from template ==="; \
 	test -f freecad.spec || { echo "ERROR: freecad.spec not found in repo root"; exit 1; }; \
