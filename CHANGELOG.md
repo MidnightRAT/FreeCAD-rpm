@@ -7,6 +7,17 @@ RPM versions are `Epoch:Version-Release%{?dist}` → `1:26.3-<release>.fc4x`.
 The `@VERSION@`/`@RELEASE@` tokens in `freecad.spec` are substituted at build time
 (`@RELEASE@` currently `2`).
 
+## [Unreleased]
+
+### Changed
+- README: restore original official ko-fi button `ko-fi.com/img/githubbutton_sm.svg`
+  (as in OrcaSlicer-rpm / ElegooSlicer-rpm).
+- GitHub Actions `paths-ignore`: README-only and CHANGELOG-only changes no
+  longer trigger a build (`README.md`, `CHANGELOG.md`, `.copr/**`).
+- Release notes: publish once via a single `release` job (`needs: build`),
+  `generate_release_notes: true`, `append_body: false`, no per-matrix
+  duplication of `**Full Changelog**`.
+
 ## [1:26.3-2] - 2026-12-04
 
 ### Changed

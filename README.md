@@ -9,7 +9,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Donate
 
-[![ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5f5f?logo=ko-fi&logoColor=white)](https://ko-fi.com/redeyesnightrat)
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/redeyesnightrat)
 
 ## Dependency strategy
 

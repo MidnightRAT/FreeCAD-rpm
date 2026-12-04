@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths-ignore:
       - 'README.md'
+      - 'CHANGELOG.md'
       - '.copr/**'
   workflow_dispatch:
   schedule:
@@ -93,12 +94,42 @@ jobs:
             ~/rpmbuild/SRPMS/*.rpm
           retention-days: 30
 
+
+  # Single publisher (avoids racing matrix jobs duplicating Full Changelog)
+  release:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout this repository
+        uses: actions/checkout@v4
+
+      - name: Get latest release version
+        id: version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LATEST=$(curl -sL -H "Authorization: token $GH_TOKEN" \
+            https://api.github.com/repos/FreeCAD/FreeCAD/releases/latest \
+            | grep '"tag_name"' | cut -d '"' -f 4)
+          if [ -z "$LATEST" ]; then
+            echo "::error::Failed to determine latest FreeCAD version"
+            exit 1
+          fi
+          echo "version=${LATEST}" >> $GITHUB_OUTPUT
+          echo "Latest version: ${LATEST}"
+
+      - name: Download built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
       - name: Upload to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.version }}
           name: FreeCAD ${{ steps.version.outputs.version }}
           files: |
-            ~/rpmbuild/RPMS/*/*.rpm
-            ~/rpmbuild/SRPMS/*.rpm
+            artifacts/**/*.rpm
           generate_release_notes: true
+          append_body: false
