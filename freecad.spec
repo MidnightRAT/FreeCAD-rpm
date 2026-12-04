@@ -22,6 +22,13 @@ Source0:        https://github.com/FreeCAD/FreeCAD/releases/download/%{version}/
 %bcond_with tests
 %bcond_with debug_info
 
+# system zipios++ (zipios++-devel) usable only on Fedora >= 45;
+# on Fedora 44 its package lacks zipios++/backbuffer.h -> fall back to bundled.
+%global zipios_system 1
+%if 0%{?fedora} < 45
+%global zipios_system 0
+%endif
+
 %if %{without debug_info}
 %global debug_package %{nil}
 %endif
@@ -60,7 +67,9 @@ BuildRequires:  json-devel
 BuildRequires:  guidelines-support-library-devel
 BuildRequires:  libE57Format-devel
 BuildRequires:  libkdtree++-devel
+%if %{zipios_system}
 BuildRequires:  zipios++-devel
+%endif
 BuildRequires:  hdf5-static
 BuildRequires:  openmpi-devel
 BuildRequires:  xerces-c-devel
@@ -112,6 +121,9 @@ Provides:       bundled(lazy_loader)
 Provides:       bundled(lru-cache)
 # Robot module embeds Orocos KDL source (external KDL option is not wired up).
 Provides:       bundled(orocos-kdl)
+%if !%{zipios_system}
+Provides:       bundled(zipios++)
+%endif
 
 # libE57Format-devel currently unavailable on s390x in Fedora.
 ExcludeArch:    %{ix86}
@@ -147,12 +159,16 @@ rm -rf \
   src/3rdParty/libkdtree \
   src/3rdParty/PyCXX \
   src/3rdParty/libE57Format \
-  src/3rdParty/zipios++ \
   src/3rdParty/coin \
   src/3rdParty/pivy \
   src/3rdParty/GSL \
   src/3rdParty/3Dconnexion \
   src/3rdParty/OpenGL
+
+%if %{zipios_system}
+# system zipios++ replaces bundled on Fedora >= 45
+rm -rf src/3rdParty/zipios++
+%endif
 
 # Bundled: salomesmesh, Clipper2, WildMagic4, FastSignals, lazy_loader, lru-cache.
 # KDL у Robot — вбудоване джерело; external option у CMake закоментована.
@@ -175,7 +191,7 @@ export CMAKE_BUILD_PARALLEL_LEVEL=4
   -DCMAKE_INSTALL_DOCDIR=%{_docdir}/freecad \
   -DRESOURCEDIR=%{_datadir}/freecad \
   -DFREECAD_USE_EXTERNAL_COIN_PIVY=ON \
-  -DFREECAD_USE_EXTERNAL_ZIPIOS=ON \
+  -DFREECAD_USE_EXTERNAL_ZIPIOS=%{zipios_system} \
   -DFREECAD_USE_EXTERNAL_SMESH=OFF \
   -DFREECAD_USE_EXTERNAL_CLIPPER2=OFF \
   -DFREECAD_USE_EXTERNAL_ONDSELSOLVER=OFF \
@@ -284,6 +300,7 @@ gtk-update-icon-cache -f -t %{_datadir}/icons/hicolor &>/dev/null ||:
 * Fri Dec 04 2026 FreeCAD RPM Packager <freecad@copr.fedorainfracloud.org> - @VERSION@-@RELEASE@
 - Increment Release to @RELEASE@
 - Bundled OndselSolver (system ondselsolver-devel API-incompatible with 26.3); Provides bundled(OndselSolver)
+- zipios++: system on Fedora >=45, bundled on Fedora 44 (F44 zipios++-devel lacks zipios++/backbuffer.h)
 - Add CHANGELOG.md; document 26.3/C++23/system-library changes
 * Fri Dec 04 2026 FreeCAD RPM Packager <freecad@copr.fedorainfracloud.org> - @VERSION@-1
 - Update to FreeCAD 26.3

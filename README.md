@@ -20,7 +20,7 @@ Where possible the package uses **system libraries** from Fedora `-devel` packag
 - Boost, Eigen3, pybind11, PyCXX
 - PySide6 / Shiboken6 / Qt6 (Core, Gui, Widgets, Svg, Tools, UiTools)
 - yaml-cpp, nlohmann_json (`json-devel`), Microsoft GSL (`guidelines-support-library-devel`)
-- libE57Format, libkdtree++, zipios++
+- libE57Format, libkdtree++, zipios++ (system on Fedora >= 45; bundled on Fedora 44)
 - Xerces-C, ICU, OpenMPI, HDF5, libspnav
 - Freetype, HarfBuzz, Fontconfig
 - GTest/GMock when building with `--with tests`

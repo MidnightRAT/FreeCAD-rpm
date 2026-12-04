@@ -10,6 +10,13 @@ The `@VERSION@`/`@RELEASE@` tokens in `freecad.spec` are substituted at build ti
 ## [1:26.3-2] - 2026-12-04
 
 ### Changed
+- **zipios++: system on Fedora >= 45, bundled on Fedora 44.** Fedora 44
+  `zipios++-devel` ships no `zipios++/backbuffer.h`; FreeCAD 26.3
+  `ZipHeader.cpp` needs it. `%if 0%{?fedora} >= 45`:
+  `FREECAD_USE_EXTERNAL_ZIPIOS=1` + `BuildRequires: zipios++-devel` +
+  strip bundled `src/3rdParty/zipios++` on F45; `=0` + keep bundled +
+  `Provides: bundled(zipios++)` on F44. (User-approved fallback.)
+
 - **Increment Release to `2`** (`Release: @RELEASE@%{?dist}`, `@RELEASE@`→`2` in
   `.github/workflows/build-rpm.yml`, `.copr/Makefile`, `README.md`).
 - **OndselSolver: use bundled, not system.** Fedora 45 `ondselsolver-devel`
